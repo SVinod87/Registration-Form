@@ -1,0 +1,192 @@
+<html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #eef2f7;
+padding: 20px;
+}
+
+.box {
+max-width: 500px;
+margin: auto;
+background: white;
+padding: 25px;
+border-radius: 8px;
+}
+
+h2 {
+text-align: center;
+color: #1f3a5f;
+}
+
+input,
+select,
+textarea {
+width: 100%;
+padding: 8px;
+margin: 5px 0 15px;
+box-sizing: border-box;
+}
+
+button {
+width: 100%;
+background: #1f3a5f;
+color: white;
+padding: 10px;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+margin-bottom: 20px;
+}
+
+th,
+td {
+border: 1px solid #ccc;
+padding: 8px;
+text-align: left;
+}
+
+th {
+background: #dde6f1;
+}
+
+#error {
+color: red;
+text-align: center;
+}
+
+#result {
+display: none;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+
+<!-- FORM -->
+<form id="regForm">
+<h2>Registration Form</h2>
+<p id="error"></p>
+
+<label>Full Name</label>
+<input type="text" id="name" required>
+
+<label>Email</label>
+<input type="email" id="email" required>
+
+<label>Phone</label>
+<input type="text" id="phone" required>
+
+<label>Date of Birth</label>
+<input type="date" id="dob" required>
+
+<label>Gender</label>
+<select id="gender" required>
+<option value="">Select</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Course</label>
+<select id="course" required>
+<option value="">Select</option>
+<option>B.Tech</option>
+<option>BCA</option>
+<option>B.Sc</option>
+<option>MCA</option>
+</select>
+
+<label>Address</label>
+<textarea id="address" required></textarea>
+
+<button type="submit">Submit</button>
+</form>
+
+<!-- RESULT -->
+<div id="result">
+<h2>Registration Successful!</h2>
+<table>
+<tr>
+<th>Name</th>
+<td id="rname"></td>
+</tr>
+<tr>
+<th>Email</th>
+<td id="remail"></td>
+</tr>
+<tr>
+<th>Phone</th>
+<td id="rphone"></td>
+</tr>
+<tr>
+<th>Date of Birth</th>
+<td id="rdob"></td>
+</tr>
+<tr>
+<th>Gender</th>
+<td id="rgender"></td>
+</tr>
+<tr>
+<th>Course</th>
+<td id="rcourse"></td>
+</tr>
+<tr>
+<th>Address</th>
+<td id="raddress"></td>
+</tr>
+</table>
+<button id="again">New Registration</button>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script>
+$(document).ready(function () {
+
+$("#regForm").submit(function (e) {
+
+e.preventDefault();
+
+if (!/^[0-9]{10}$/.test($("#phone").val())) {
+$("#error").text("Phone must be 10 digits.");
+return;
+}
+
+var fields = ["name", "email", "phone", "dob", "gender", "course", "address"];
+
+fields.forEach(function (field) {
+$("#r" + field).text($("#" + field).val());
+});
+
+$("#error").text("");
+$("#regForm").hide();
+$("#result").fadeIn();
+
+});
+
+$("#again").click(function () {
+$("#regForm")[0].reset();
+$("#result").hide();
+$("#regForm").fadeIn();
+});
+
+});
+</script>
+
+</body>
+</html>
